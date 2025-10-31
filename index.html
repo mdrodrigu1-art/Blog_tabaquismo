@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>¿Cómo la Educación Impacta la Probabilidad de Fumar en Robledo? Un Análisis desde la Econometría – Blog Tabaquismo Robledo</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-dfb324f25d9b1687192fa8be62ac8f9c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Blog Tabaquismo Robledo</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">Acerca de</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/mdrodrigu1-art/Blog_tabaquismo"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="./index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#explorando-los-factores-sociales-y-demográficos-que-influyen-en-el-tabaquismo-en-la-comuna-7-robledo-de-la-ciudad-de-medellín" id="toc-explorando-los-factores-sociales-y-demográficos-que-influyen-en-el-tabaquismo-en-la-comuna-7-robledo-de-la-ciudad-de-medellín" class="nav-link active" data-scroll-target="#explorando-los-factores-sociales-y-demográficos-que-influyen-en-el-tabaquismo-en-la-comuna-7-robledo-de-la-ciudad-de-medellín">Explorando los factores sociales y demográficos que influyen en el tabaquismo en la comuna 7 (Robledo) de la ciudad de Medellín</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">¿Cómo la Educación Impacta la Probabilidad de Fumar en Robledo? Un Análisis desde la Econometría</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="explorando-los-factores-sociales-y-demográficos-que-influyen-en-el-tabaquismo-en-la-comuna-7-robledo-de-la-ciudad-de-medellín" class="level2">
+<h2 class="anchored" data-anchor-id="explorando-los-factores-sociales-y-demográficos-que-influyen-en-el-tabaquismo-en-la-comuna-7-robledo-de-la-ciudad-de-medellín">Explorando los factores sociales y demográficos que influyen en el tabaquismo en la comuna 7 (Robledo) de la ciudad de Medellín</h2>
+<section id="introducción" class="level3">
+<h3 class="anchored" data-anchor-id="introducción">Introducción</h3>
+<p>El <strong>tabaquismo</strong> es una de las principales causas de muertes prevenibles en el mundo. Según la <strong>Organización Mundial de la Salud (OMS)</strong>, el tabaco mata a más de <strong>8 millones de personas cada año</strong>, de las cuales <strong>1.2 millones</strong> son no fumadores expuestos al humo ajeno. En Colombia, la <strong>Encuesta Nacional de Salud</strong> revela que <strong>el 10.6% de la población adulta</strong> fuma, lo que equivale a más de <strong>4 millones de colombianos</strong> afectados por esta adicción. Las consecuencias de fumar no se limitan a enfermedades respiratorias; también aumenta el riesgo de <strong>cáncer</strong>, <strong>enfermedades cardiovasculares</strong> y afecta la calidad de vida de quienes lo padecen.</p>
+<p>Ahora bien, cuando hablamos de <strong>Robledo</strong>, nos referimos a una de las <strong>comunas más emblemáticas de Medellín</strong>, que ha sido históricamente afectada por diversos retos sociales y económicos. <strong>Robledo</strong> es una <strong>comuna de la ciudad de Medellín</strong> ubicada al noroccidente de la ciudad, conocida por su <strong>gran diversidad poblacional</strong> y su riqueza cultural. Según los datos más recientes del <strong>DANE</strong>, Robledo tiene una población de <strong>más de 150,000 habitantes</strong>, de los cuales <strong>más del 40% son jóvenes</strong>. Esta comuna ha sido golpeada por la violencia en décadas pasadas, lo que ha afectado profundamente las condiciones de vida de sus residentes, aunque hoy en día muestra signos de recuperación y transformación.</p>
+<p>En términos <strong>sociodemográficos</strong>, Robledo se enfrenta a retos significativos. La <strong>tasa de pobreza</strong> en la comuna es superior al promedio de Medellín, con alrededor de <strong>un 30% de la población</strong> viviendo por debajo de la línea de pobreza. A esto se suma que <strong>el 35% de los adultos</strong> en la comuna no tienen acceso a educación superior, lo que puede tener repercusiones directas en la salud y el bienestar de la población.</p>
+<p><img src="images/Autocultivo-Marihuana-1.jpg" class="img-fluid"></p>
+<p>Dentro de este contexto, el <strong>tabaquismo</strong> es un problema significativo que impacta la salud pública de <strong>Robledo</strong>. Con una alta concentración de población joven y un nivel educativo que aún necesita fortalecerse, <strong>la prevalencia del consumo de tabaco</strong> en esta comuna es una preocupación creciente. La relación entre <strong>educación, género, y consumo de tabaco</strong> se presenta como un aspecto crucial para comprender las dinámicas de este problema en Robledo.</p>
+<p>El <strong>análisis econométrico</strong> que realizamos en este blog busca <strong>desentrañar las variables sociales y demográficas</strong> que más influyen en el tabaquismo en la comuna. A través de un <strong>modelo Probit</strong>, exploramos cómo factores como <strong>la educación, la edad y el sexo</strong> determinan la probabilidad de fumar. La intención es proporcionar una visión más clara sobre los <strong>factores sociales que influyen en el tabaquismo</strong>, con el objetivo de sugerir políticas más informadas y estrategias de salud pública que puedan reducir la prevalencia de este hábito dañino.</p>
+<p>Este análisis tiene un propósito claro: aportar datos concretos y <strong>recomendaciones de política pública</strong> que ayuden a <strong>prevenir</strong> el tabaquismo en Robledo. A través de un análisis econométrico usando el modelo <strong>Probit</strong>, descubrimos qué variables tienen mayor influencia. Este análisis tiene el objetivo de aportar una comprensión más profunda sobre el tabaquismo en Robledo y sugerir posibles caminos para mejorar la salud pública a través de políticas más informadas. Si bien la educación parece ser un factor clave, también debemos tener en cuenta otras dimensiones, como el <strong>género</strong> y el <strong>contexto social</strong> de la comuna, para desarrollar políticas más efectivas y adaptadas a las necesidades específicas de los residentes.</p>
+</section>
+<section id="modelo" class="level3">
+<h3 class="anchored" data-anchor-id="modelo">Modelo</h3>
+<p>¿Qué es el modelo PROBIT?</p>
+<p>En nuestro análisis, utilizamos un modelo econométrico llamado <strong>Probit</strong> para estudiar la probabilidad de que una persona en Robledo fume, dependiendo de varios factores como <strong>la educación</strong>, <strong>la edad</strong> y <strong>el sexo</strong>. Este modelo es ideal cuando la variable de interés, en este caso <strong>fumar (sí o no)</strong>, es <strong>binaria</strong>: es decir, solo puede tomar dos valores posibles, como en <strong>“fumar”</strong> o <strong>“no fumar”</strong>.</p>
+<p>El modelo Probit nos permite analizar cómo las características de las personas afectan la probabilidad de que elijan una de esas dos opciones. A diferencia de otros modelos de regresión, el Probit garantiza que las probabilidades calculadas siempre estén entre <strong>0 y 1</strong>, lo que las hace más interpretables y realistas.</p>
+<p>En concreto, en este análisis, hemos modelado la probabilidad de fumar (1 = sí, 0 = no) en función de:</p>
+<ul>
+<li><strong>Años de educación</strong>: Queremos saber si más educación está asociada con una menor probabilidad de fumar.</li>
+<li><strong>Edad</strong>: La probabilidad de fumar puede cambiar a medida que las personas envejecen.</li>
+<li><strong>Sexo</strong>: La influencia del sexo en las decisiones de salud, como fumar, puede ser relevante.</li>
+<li><strong>Estrato socioeconómico</strong>: Las condiciones sociales también juegan un papel importante en el comportamiento de fumar.</li>
+</ul>
+<p>Este enfoque econométrico nos da una visión más clara de cómo cada una de estas variables contribuye a la probabilidad de fumar, ayudándonos a entender mejor los factores de riesgo en Robledo y a formular políticas públicas más efectivas.</p>
+</section>
+<section id="resultados-principales" class="level3">
+<h3 class="anchored" data-anchor-id="resultados-principales">Resultados principales</h3>
+<section id="curva-roc---probit" class="level4">
+<h4 class="anchored" data-anchor-id="curva-roc---probit">Curva ROC - Probit</h4>
+<p>La <strong>curva ROC</strong> muestra cuán bien nuestro modelo <strong>distingue entre fumadores y no fumadores</strong>. En este caso, <strong>AUC = 0.673</strong>, lo que significa que el modelo clasifica correctamente a un fumador por encima de un no fumador en el <strong>67.3%</strong> de los casos.</p>
+<p>La curva está <strong>siempre por encima de la diagonal</strong>, lo que indica que el modelo tiene una capacidad <strong>mejor que aleatoria</strong> para identificar correctamente a los fumadores y no fumadores. A medida que cambiamos el <strong>umbral de decisión</strong>, vemos cómo se intercambian la <strong>sensibilidad</strong> (capacidad de identificar fumadores) y la <strong>especificidad</strong> (capacidad de evitar errores al identificar no fumadores).</p>
+<p><strong>Para ponerlo de manera simple</strong>, imagina que estás jugando un juego en el que tienes que adivinar si alguien fuma o no, y tienes una lista de pistas (como la edad, la educación, etc.). La curva ROC te dice qué tan bien lo haces: <strong>si te sale bien el 67% de las veces</strong>, eso es lo que el AUC = 0.673 nos dice. Si la curva estuviera sobre la diagonal, significaría que el modelo no hace mejor que adivinar al azar. ¡En resumen, nuestro modelo es bastante bueno para predecir quién fuma y quién no, aunque siempre podemos mejorar un poco más!</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/Screenshot 2025-10-30 175049.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</section>
+<section id="probabilidad-de-fumar-según-educación-y-sexo" class="level4">
+<h4 class="anchored" data-anchor-id="probabilidad-de-fumar-según-educación-y-sexo">Probabilidad de fumar según educación y sexo</h4>
+<p>Imagina que estás en una sala llena de personas, algunas con menos educación y otras con más. Los que están más educados tienen menos probabilidades de fumar. Pero hay algo interesante: mientras las mujeres siempre presentan menos probabilidades de fumar que los hombres, esa diferencia se mantiene a lo largo del camino educativo.</p>
+<p>La probabilidad estimada de fumar disminuye con los años de educación para ambos sexos. En todo el rango, las mujeres presentan una probabilidad menor que los hombres, con una brecha prácticamente constante. Por ejemplo, pasando de 0 a ~22 años de educación, la probabilidad cae de ~0,21 a ~0,10 en hombres y de ~0,11 a ~0,04 en mujeres, manteniendo edad en valores medios. Esto refleja un gradiente educativo negativo y una diferencia sistemática por sexo.</p>
+<p>A medida que la educación aumenta, tanto hombres como mujeres disminuyen su propensión a fumar. Sin embargo, las mujeres siempre se mantienen por debajo, lo que refleja un patrón constante de comportamiento a lo largo de la educación.</p>
+<p>Así que, ¿cómo podemos interpretar esto? La educación no solo cambia nuestra visión del mundo, sino que también influye en nuestros hábitos. Si bien ambos sexos se benefician de los años de educación, las mujeres parecen mantener una tendencia aún más fuerte hacia la reducción de la probabilidad de fumar, lo que podría reflejar factores sociales y culturales que merecen un análisis más profundo. La pregunta que surge es: ¿Cómo podemos usar estos datos para diseñar políticas más efectivas en la prevención del tabaquismo?</p>
+<p><img src="images/clipboard-2187290745.png" class="img-fluid"></p>
+</section>
+<section id="probabilidad-de-furmar-según-edad-y-sexo" class="level4">
+<h4 class="anchored" data-anchor-id="probabilidad-de-furmar-según-edad-y-sexo">Probabilidad de furmar según edad y sexo</h4>
+<p>Imaginemos que hoy el DANE me contrata para hacer una encuesta en el barrio <strong>La Avanzada</strong> en Robledo. Mi tarea es evaluar las probabilidades de que los residentes fumen, pero para hacerlo más interesante, decido escoger al azar a una persona del barrio para entrevistarla.</p>
+<p>Al llegar a la casa de un hombre de 40 años, me pongo a pensar en los datos que tengo a la mano. Según la gráfica, si este hombre tiene 40 años, la probabilidad de que sea fumador está aproximadamente en <strong>15%</strong>. Esto significa que, en promedio, uno de cada siete hombres de 40 años en Robledo tiene probabilidades de fumar, según la tendencia observada en la encuesta.</p>
+<p>Sin embargo, si este hombre tuviera menos años de educación, es probable que la probabilidad de fumar fuera más alta, pero si tuviera más educación, la probabilidad podría disminuir. Por ejemplo, si este hombre tuviera 0 años de educación (sin estudios), su probabilidad de fumar podría ser incluso mayor. Por otro lado, si ha completado más años de educación, esa probabilidad disminuiría, como reflejan los modelos educativos.</p>
+<p>Ahora imagina que elijo a una mujer de 40 años en el mismo barrio. Según el gráfico, la probabilidad de que ella fume está alrededor del <strong>9%</strong>. En comparación con el hombre de 40 años, ella tiene una probabilidad significativamente menor de ser fumadora. Esto es consistente con el patrón de la gráfica, donde las mujeres siempre tienen menos probabilidades de fumar que los hombres a medida que envejecen.</p>
+<p>Al igual que con el hombre, la probabilidad también puede variar dependiendo de la educación de esta mujer. Si tiene menos educación, la probabilidad de fumar puede ser un poco más alta, pero si ha recibido más educación, es probable que esta probabilidad baje aún más.</p>
+<p>La probabilidad estimada de fumar aumenta con la edad para ambos sexos. Entre 15 y 65 años, los hombres tienen una probabilidad de fumar que sube de aproximadamente 0,12 a 0,18, mientras que las mujeres tienen una probabilidad que aumenta de 0,05 a 0,09, manteniendo la educación en su media.</p>
+<p>Esta diferencia refleja una tendencia más pronunciada en los hombres a medida que envejecen, mientras que las mujeres mantienen una probabilidad más estable a lo largo de la vida.</p>
+<p><img src="images/clipboard-1681749289.png" class="img-fluid"></p>
+</section>
+</section>
+<section id="conclusiones" class="level3">
+<h3 class="anchored" data-anchor-id="conclusiones">Conclusiones</h3>
+<section id="identificación-de-los-grupos-de-riesgo" class="level4">
+<h4 class="anchored" data-anchor-id="identificación-de-los-grupos-de-riesgo">1. Identificación de los grupos de riesgo</h4>
+<p>En <strong>Robledo</strong>, hemos identificado un grupo clave de <strong>alto riesgo</strong>: <strong>los hombres jóvenes con menos educación</strong>. Este grupo tiene una probabilidad significativamente más alta de fumar, lo que nos lleva a una conclusión fundamental: <strong>el género y la educación son factores determinantes en el comportamiento de fumar</strong>. Al concentrarnos en estos factores, podemos diseñar <strong>políticas más específicas</strong> que apunten a quienes tienen mayor probabilidad de involucrarse en este hábito.</p>
+<p>La evidencia muestra que <strong>los hombres jóvenes con poca educación</strong> son los más vulnerables. Esto implica que, si logramos intervenir en estos segmentos, podemos generar un impacto más grande en la <strong>reducción del tabaquismo</strong>. No es suficiente con tratar de cambiar comportamientos a nivel general, necesitamos <strong>estrategias focalizadas</strong> en este grupo con mayor probabilidad de fumar. ¿Cómo hacerlo? A través de programas educativos accesibles y campañas de concienciación que hablen su lenguaje y se adapten a sus realidades.</p>
+</section>
+<section id="prevención-basada-en-la-educación" class="level4">
+<h4 class="anchored" data-anchor-id="prevención-basada-en-la-educación">2. Prevención basada en la educación</h4>
+<p>El análisis demuestra <strong>inequívocamente</strong> que <strong>más años de educación</strong> están asociados con <strong>menos tabaquismo</strong>. Esta relación no solo es un dato más, sino una poderosa <strong>estrategia preventiva</strong>. Los estudios muestran que la educación es uno de los factores más efectivos para <strong>modificar comportamientos</strong> y mejorar la salud pública. Por lo tanto, <strong>invertir en la educación</strong> no es solo una cuestión de mejorar el acceso a conocimiento, sino también de <strong>reducir riesgos sanitarios</strong> como el tabaquismo.</p>
+<p>Las políticas deben ir más allá de simplemente ofrecer educación básica. <strong>Programas educativos ampliados</strong> que incluyan formación sobre salud y bienestar en las escuelas y universidades pueden ser una <strong>herramienta poderosa de prevención</strong>. Además, integrar estos programas en barrios con alta incidencia de tabaquismo garantizaría que lleguemos a aquellos que más lo necesitan. <strong>La educación no solo abre puertas</strong>, también <strong>cierra las puertas al tabaquismo</strong>.</p>
+</section>
+<section id="intervenciones-focalizadas-según-la-edad" class="level4">
+<h4 class="anchored" data-anchor-id="intervenciones-focalizadas-según-la-edad">3. Intervenciones focalizadas según la edad</h4>
+<p>Aunque la <strong>edad</strong> no emergió como un factor estadísticamente dominante en nuestra investigación, la tendencia <strong>de los adultos jóvenes</strong> a fumar sigue siendo una <strong>preocupación importante</strong>. Este grupo es más susceptible a desarrollar el hábito del tabaquismo, especialmente en la transición entre adolescencia y adultez temprana. <strong>El consumo de tabaco en esta etapa de la vida</strong> puede tener repercusiones no solo en la salud inmediata, sino en su <strong>bienestar futuro</strong>.</p>
+<p>Es crucial que diseñemos <strong>intervenciones dirigidas específicamente a adultos jóvenes</strong>, con <strong>mensajes y estrategias personalizadas</strong> que resuenen con sus intereses y preocupaciones. Las campañas pueden enfocarse en <strong>la salud mental, la presión social, y el estrés</strong> como factores que impulsan el consumo de tabaco en este grupo. Además, debemos <strong>reforzar políticas públicas que ofrezcan alternativas saludables</strong> como deportes, actividades recreativas y programas de manejo del estrés. Estos pueden ser puntos de anclaje para <strong>prevenir que los jóvenes caigan en el hábito</strong> del tabaquismo y fomentar hábitos más saludables.</p>
+</section>
+<section id="monitoreo-y-evaluación-continua" class="level4">
+<h4 class="anchored" data-anchor-id="monitoreo-y-evaluación-continua">4. Monitoreo y evaluación continua</h4>
+<p><strong>Monitorear y evaluar constantemente</strong> las políticas implementadas es crucial para <strong>ajustar y mejorar</strong> las estrategias a medida que avanzamos. La salud pública no es estática, y lo que funciona hoy puede no ser efectivo mañana. Por lo tanto, se deben establecer <strong>mecanismos de evaluación continua</strong> que permitan analizar de manera <strong>dinámica</strong> el impacto de nuestras intervenciones.</p>
+<p>Estas evaluaciones deben centrarse en <strong>resultados concretos</strong>, como la <strong>reducción de la tasa de fumadores en grupos específicos</strong> y <strong>el impacto de los programas educativos</strong>. Utilizando estos datos, se podrá ajustar la dirección de las políticas para asegurarse de que los recursos se usen de manera <strong>eficaz</strong> y se maximicen los beneficios para la salud pública. El <strong>seguimiento constante</strong> permitirá reaccionar rápidamente ante cualquier cambio en el comportamiento de los grupos de riesgo.</p>
+</section>
+<section id="uso-de-las-herramientas-tecnológicas" class="level4">
+<h4 class="anchored" data-anchor-id="uso-de-las-herramientas-tecnológicas">5. Uso de las herramientas tecnológicas</h4>
+<p>La <strong>tecnología</strong> es ahora una parte integral de la vida cotidiana, y no podemos <strong>ignorar su poder</strong> en la lucha contra el tabaquismo. Usar <strong>herramientas tecnológicas</strong> innovadoras puede ayudar a <strong>acelerar el cambio</strong> en los hábitos de fumar. Por ejemplo, <strong>aplicaciones móviles</strong> que hagan seguimiento de los hábitos, ofrezcan <strong>recompensas por reducir el consumo de tabaco</strong> o incluso proporcionen <strong>soporte virtual</strong> en tiempo real, pueden ser <strong>aliadas poderosas</strong> en la intervención.</p>
+<p>Además, <strong>las redes sociales</strong> ofrecen una plataforma ideal para <strong>llegar a audiencias jóvenes</strong> con mensajes de prevención. <strong>Campañas interactivas</strong>, <strong>videos educativos</strong>, y <strong>foros de discusión online</strong> sobre los riesgos del tabaquismo pueden captar la atención de aquellos más vulnerables al consumo. Implementar <strong>tecnología de monitoreo de salud pública</strong> también permitirá tener un control más preciso sobre el comportamiento de los fumadores y adaptar las políticas en tiempo real.</p>
+</section>
+<section id="establecer-objetivos-claros-y-medibles" class="level4">
+<h4 class="anchored" data-anchor-id="establecer-objetivos-claros-y-medibles">6. Establecer objetivos claros y medibles</h4>
+<p>Finalmente, <strong>establecer objetivos claros y medibles</strong> es esencial para <strong>dirigir y evaluar</strong> cualquier política pública. No podemos mejorar lo que no medimos, y en este caso, la <strong>reducción del tabaquismo</strong> debe ser un objetivo claro con <strong>metas específicas</strong>. Estos objetivos deben estar alineados con <strong>resultados alcanzables</strong> y <strong>temporalizados</strong> para garantizar el éxito.</p>
+<p>Por ejemplo, un objetivo claro podría ser: <strong>Reducir en un 20% la tasa de fumadores jóvenes en Robledo en los próximos 3 años</strong>, o <strong>aumentar la tasa de educación sobre riesgos del tabaco en las escuelas de Robledo en un 50%</strong>. Medir el progreso hacia estas metas nos permitirá saber si las políticas están funcionando o si necesitamos ajustarlas. <strong>Los datos serán nuestra brújula</strong>, guiándonos para hacer ajustes en tiempo real.</p>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mdrodrigu1-art\.github\.io\/Blog_tabaquismo");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
