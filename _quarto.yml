@@ -1,0 +1,30 @@
+project:
+  type: website
+
+website:
+  title: "Blog Tabaquismo Robledo"
+  site-url: https://mdrodrigu1-art.github.io/Blog_tabaquismo   # URL de tu repositorio de GitHub Pages
+  description: "Análisis de factores sociales y demográficos que afectan el tabaquismo en Robledo, Medellín."
+  navbar:
+    left:
+      - href: index.qmd
+        text: "Home"
+      - href: about.qmd
+        text: "Acerca de"
+    right:
+      - icon: github
+        href: https://github.com/mdrodrigu1-art/Blog_tabaquismo   # Enlace a tu repositorio
+      - icon: rss
+        href: index.xml
+
+format:
+  html:
+    theme:
+      - cosmo      # Tema que puedes cambiar según tu preferencia
+      - brand
+    css: styles.css
+    toc: true    # Activar la tabla de contenido
+    toc-depth: 2 # Profundidad de la tabla de contenido
+    search: true  # Esta es la forma correcta de habilitar la búsqueda
+
+editor: visual   # Activar el editor visual para fácil edición en RStudio
